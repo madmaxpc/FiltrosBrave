@@ -1,0 +1,39 @@
+! Title: Filtros Brave
+! Description: Cinco videos por linha no YouTube e anuncios selecionados no HLTV.
+! Homepage: https://github.com/madmaxpc/FiltrosBrave
+! Expires: 7 days
+! Version: 20261212
+
+! Videos por linha no YouTube. Troque o numero 5 para escolher a quantidade, por exemplo 6.
+youtube.com##ytd-rich-grid-row:style(display: contents !important)
+youtube.com###contents.ytd-rich-grid-row:style(display: contents !important)
+youtube.com##ytd-rich-grid-renderer:style(--ytd-rich-grid-items-per-row: 5 !important)
+www.hltv.org##.allstargg-iframe.night-only
+
+! Publicidade do csgo-skins.com somente no HLTV.
+||csgo-skins.com^$domain=hltv.org
+hltv.org##iframe[src*="csgo-skins.com"]
+hltv.org##img[src*="csgo-skins.com"]
+hltv.org##a[href*="csgo-skins.com"]
+
+! Tres posicoes no HLTV: a direita do logo, abaixo do logo e abaixo de TODAY'S MATCHES.
+hltv.org##.center-container:style(display: none !important)
+hltv.org##.leftCol > div:first-child:style(display: none !important)
+hltv.org##.rightCol > aside:first-child + div:style(display: none !important)
+
+! Laterais do hellcase.com no HLTV.
+hltv.org##.bg-sidebar.left:style(display: none !important)
+hltv.org##.bg-sidebar.right:style(display: none !important)
+
+! Anuncio entre o jogador da semana e o RANKING, e espacos reservados.
+hltv.org##.leftCol > aside:first-of-type + div:style(display: none !important)
+hltv.org##.aditude-placement:style(display: none !important)
+hltv.org##.main-sidebar-wrapper:style(display: none !important)
+hltv.org##.index > .epics:style(display: none !important)
+
+! Banner do g4skins.com nas paginas de partida do HLTV.
+||g4skins.com^$domain=hltv.org
+hltv.org##iframe[src*="g4skins.com"]
+hltv.org##img[src*="g4skins.com"]
+hltv.org##a[href*="g4skins.com"]
+hltv.org##.matchpage-after-betting-desktop-mobile-new:style(display: none !important)

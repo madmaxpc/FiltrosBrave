@@ -2,12 +2,30 @@
 ! Description: Cinco videos por linha no YouTube e anuncios selecionados no HLTV.
 ! Homepage: https://github.com/madmaxpc/FiltrosBrave
 ! Expires: 7 days
-! Version: 20261214.2
+! Version: 20261214.5
 
+! youtube.com
 ! Videos por linha no YouTube. Troque o numero 5 para escolher a quantidade, por exemplo 6.
 youtube.com##ytd-rich-grid-row:style(display: contents !important)
 youtube.com###contents.ytd-rich-grid-row:style(display: contents !important)
 youtube.com##ytd-rich-grid-renderer:style(--ytd-rich-grid-items-per-row: 5 !important)
+
+! google.com
+! Visao geral criada por IA nos resultados de busca.
+google.com,google.com.br##[data-attnms]
+google.com,google.com.br##div[data-attrid="AIOverview"]
+google.com,google.com.br##.hdzaWe
+google.com,google.com.br##.Kevs9.SLPe5b:has([data-attnms])
+||www.google.com/async/folsrch$xhr,domain=google.com
+||www.google.com.br/async/folsrch$xhr,domain=google.com.br
+
+! Pesquisas em alta.
+google.com,google.com.br##div:has-text(/^Pesquisas em alta$/)
+google.com,google.com.br##div:has-text(/^Pesquisas em alta$/) ~ ul
+||www.google.com/complete/search?q&cp=0$domain=google.com
+||www.google.com.br/complete/search?q&cp=0$domain=google.com.br
+
+! hltv.org
 www.hltv.org##.allstargg-iframe.night-only
 
 ! Publicidade do csgo-skins.com somente no HLTV.
@@ -33,7 +51,6 @@ hltv.org##.index > .epics:style(display: none !important)
 
 ! Banner do g4skins.com nas paginas de partida do HLTV.
 ||g4skins.com^$domain=hltv.org
-||g4skins.com^$third-party
 hltv.org##iframe[src*="g4skins.com"]
 hltv.org##img[src*="g4skins.com"]
 hltv.org##a[href*="g4skins.com"]
@@ -42,3 +59,9 @@ hltv.org##[id^="matchpage_"]
 hltv.org##.centered-placement
 hltv.org##[class*="skins-partner"]
 hltv.org##[class*="skin-bottom"]
+! Nas partidas ja iniciadas o banner fica imediatamente acima de Lineups.
+hltv.org##div:not(:has(table)):not(#betting):not(.betting-section):not(.forum-bottom-placement):has(img, iframe, picture):has(+ #lineups)
+hltv.org##a:has(img):has(+ #lineups)
+
+! outras
+||g4skins.com^$third-party

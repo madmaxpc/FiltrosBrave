@@ -2,7 +2,7 @@
 ! Description: Cinco videos por linha no YouTube e anuncios selecionados no HLTV.
 ! Homepage: https://github.com/madmaxpc/FiltrosBrave
 ! Expires: 7 days
-! Version: 20261212
+! Version: 20261214
 
 ! Videos por linha no YouTube. Troque o numero 5 para escolher a quantidade, por exemplo 6.
 youtube.com##ytd-rich-grid-row:style(display: contents !important)
@@ -36,4 +36,4 @@ hltv.org##.index > .epics:style(display: none !important)
 hltv.org##iframe[src*="g4skins.com"]
 hltv.org##img[src*="g4skins.com"]
 hltv.org##a[href*="g4skins.com"]
-hltv.org##.matchpage-after-betting-desktop-mobile-new:style(display: none !important)
+hltv.org##[class*="matchpage-after-betting"]
